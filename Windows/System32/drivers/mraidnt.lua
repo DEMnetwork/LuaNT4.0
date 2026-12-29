@@ -146,7 +146,7 @@ function mraidnt.ScanAndInitialize()
         _G.Mm.NonPagedPool[deviceName] = array.device
         mraidnt.Arrays[deviceName] = array
         
-        DbgPrint(string.format("MegaRAID: Registered %s (RAID %d, %d MB)",
+        DbgPrint(string.format("MegaRAID: Registered %s (RAID %d, %f MB)",
             deviceName, array.level, array.size / 1024 / 1024))
         
         if regedit and regedit.SetValue then
@@ -170,7 +170,7 @@ end
 
 function mraidnt.DriverEntry()
     DbgPrint("MegaRAID: LSI Logic MegaRAID Driver for RedstoneShell lua Windows NT port")
-    DbgPrint("MegaRAID: Version 4.23.03.00 (Build 1381)")
+    DbgPrint("MegaRAID: Version 4.23.03.00 (Build 1382)")
     local arrays = mraidnt.ScanAndInitialize()
     local driverObject = {
         name = "MegaRAID",
