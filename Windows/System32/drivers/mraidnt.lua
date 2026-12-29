@@ -115,7 +115,7 @@ function mraidnt.ScanAndInitialize()
             local diskType = mraidnt.CheckDiskSize(fs)
             
             if diskType ~= "SINGLE" then
-                local numDisks = totalSize / SINGLE_DISK_SIZE
+                local numDisks = math.floor(totalSize / SINGLE_DISK_SIZE);
                 local raidLevel, levelName = mraidnt.DetectRaidLevel(totalSize, numDisks)
                 
                 if raidLevel then
